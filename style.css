@@ -1,0 +1,140 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  background: black;
+  overflow: hidden;
+  user-select: none;
+  width: 100%;
+  height: 100%;
+  font-family: Inter, sans-serif;
+}
+
+/* Title particle canvas */
+#dot-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 50;
+  pointer-events: none;
+}
+
+/* Start screen */
+#start-screen {
+  position: fixed;
+  inset: 0;
+  background: black;
+  z-index: 60;
+}
+
+/* Video fullscreen */
+#video {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  z-index: 10;
+}
+#video.show { opacity: 1; }
+
+/* Choice screen */
+#choice-screen {
+  position: fixed;
+  inset: 0;
+  background: black;
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22vw; /* spacing between wraps */
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Button base */
+.choice-btn {
+  width: 170px;  /* base size before scale() */
+  height: auto;
+  cursor: pointer;
+  transform-origin: center;
+}
+
+/* Pixelated for scene 1 */
+.pixelated {
+  image-rendering: pixelated;
+  filter: contrast(1.1);
+}
+
+/* Rat sprites */
+.moving-rat {
+  width: 110px;
+  height: auto;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* Final overlay already styled inline, but keep safe */
+#final-overlay {
+  background: black;
+  color: white;
+}
+
+/* Fullscreen safety: ensure everything stays full */
+:fullscreen #video,
+:fullscreen #choice-screen,
+:fullscreen #dot-canvas,
+:fullscreen #final-overlay,
+:fullscreen #start-screen {
+  width: 100vw;
+  height: 100vh;
+  cursor: "none";
+}
+
+
+
+/* -------------------------------
+   FINAL OVERLAY — HARD CENTER FIX
+--------------------------------- */
+#final-overlay {
+  position: fixed;
+  inset: 0;
+  background: black;
+  color: white;
+
+  /* force centering even in fullscreen */
+  display: none;                 /* JS will set to flex */
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  padding: 6vh 6vw;
+  box-sizing: border-box;
+}
+
+/* canvases inside final overlay stay centered */
+#final-overlay canvas {
+  display: block;
+  margin: 0 auto;
+  max-width: 92vw;   /* safety so it never overflows */
+}
+
+/* In fullscreen, remove padding to avoid visual offset */
+:fullscreen #final-overlay {
+  width: 100vw;
+  height: 100vh;
+  padding: 0;                /* <-- key change */
+  display: flex;             /* ensure flex survives fullscreen rules */
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  cursor: "none";
+}
+
+html, body, #start-screen, #choice-screen, #final-overlay { cursor: none !important; }
+.choice-btn, .moving-rat, canvas { cursor: none !important; }
